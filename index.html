@@ -1,9 +1,16 @@
 <!doctype html><html lang='zh-Hant'><head><meta charset='utf-8'>
 <meta name='viewport' content='width=device-width,initial-scale=1'>
 <meta name='robots' content='noindex,nofollow,noarchive'>
-<title>札幌 2026 · 行程總表</title><style>
-:root{--bg:#fbfaf7;--ink:#1b1a17;--muted:#6b6660;--line:#e2ddd4;--card:#fff;
---accent:#0f6b5c;--accent-soft:#e8f3f0;--warn:#8a4b00;--warn-soft:#fdf1e0}
+<title>札幌 2026 · 行程總表</title><meta name='color-scheme' content='light dark'><script>
+(function(){try{var s=localStorage.getItem('sapporo-theme');
+if(s!=='dark'&&s!=='light'){s=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+document.documentElement.setAttribute('data-theme',s);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
+</script><style>
+:root{color-scheme:light;--bg:#fbfaf7;--ink:#1b1a17;--muted:#6b6660;--line:#e2ddd4;--card:#fff;
+--accent:#0f6b5c;--accent-soft:#e8f3f0;--warn:#8a4b00;--warn-soft:#fdf1e0;--on-accent:#fff}
+:root[data-theme=dark]{color-scheme:dark;--bg:#14161a;--ink:#e7e5e0;--muted:#a29b91;
+--line:#2b2f37;--card:#1b1f26;--accent:#54d2b6;--accent-soft:#12312c;
+--warn:#e9b06a;--warn-soft:#33260f;--on-accent:#0a1a16}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
 font:16px/1.65 -apple-system,"Segoe UI","Noto Sans TC","PingFang TC",sans-serif}
@@ -18,12 +25,12 @@ nav.days a,nav.days .chip{flex:0 0 auto;text-decoration:none;color:var(--ink);bo
 background:var(--card);border-radius:999px;padding:5px 12px;font-size:13.5px;white-space:nowrap;
 font-family:inherit;cursor:pointer}
 nav.days a:hover,nav.days .chip:hover{border-color:var(--accent);color:var(--accent)}
-nav.days .chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+nav.days .chip.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 nav.tabs{position:sticky;top:0;z-index:6;display:flex;gap:6px;background:var(--bg);
 padding:8px 0;border-bottom:1px solid var(--line);margin-bottom:20px}
 nav.tabs a{flex:1 1 0;text-align:center;text-decoration:none;color:var(--ink);border:1px solid var(--line);
 background:var(--card);border-radius:10px;padding:8px 4px;font-size:14px;font-weight:600}
-nav.tabs a.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+nav.tabs a.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 section{margin-bottom:34px}
 section[id],article[id]{scroll-margin-top:70px}
 h2{font-size:19px;margin:0 0 12px;padding-left:10px;border-left:4px solid var(--accent)}
@@ -44,6 +51,7 @@ border-bottom:1.5px solid var(--line)}
 td:first-child{font-variant-numeric:tabular-nums}
 td{overflow-wrap:anywhere}
 table.tt td:first-child{white-space:nowrap;padding-right:4px}
+table.ov td:first-child,table.ov th:first-child{white-space:nowrap}
 tr:last-child td{border-bottom:none}
 ul.notes{margin:0 0 14px;padding-left:20px;font-size:14.5px}
 ul.notes li{margin-bottom:6px}
@@ -54,6 +62,11 @@ ul.notes li::marker{color:var(--accent)}
 .tag{display:inline-block;font-size:12px;background:var(--accent-soft);color:var(--accent);
 border-radius:6px;padding:1px 7px;margin-right:6px}
 footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;color:var(--muted);font-size:13px}
+.theme-btn{position:fixed;right:14px;bottom:14px;z-index:20;width:46px;height:46px;border-radius:50%;
+border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:19px;line-height:1;
+cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center}
+.theme-btn:hover{border-color:var(--accent);color:var(--accent)}
+.theme-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(max-width:560px){
   h1{font-size:24px}.wrap{padding:18px 14px 60px}
   table{font-size:13.5px}th,td{padding:6px 6px}
@@ -62,6 +75,9 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;color:v
   table.lng td:nth-child(3),table.lng th:nth-child(3){display:table-cell}
 }
 @media print{
+  :root,:root[data-theme=dark]{--bg:#fff;--ink:#111;--muted:#555;--line:#ccc;--card:#fff;
+  --accent:#0f6b5c;--accent-soft:#f2f5f4;--warn:#8a4b00;--warn-soft:#fdf1e0;--on-accent:#fff}
+  .theme-btn{display:none}
   nav.days{display:none}.day{break-inside:avoid;border:none;padding:0}
   body{background:#fff}section{margin-bottom:20px}
   nav.tabs{display:none}
@@ -83,7 +99,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;color:v
 </nav>
 <div class='pane' id='pane-overview' data-pane='overview' hidden>
 <section><h2>一眼看完</h2>
-<table><thead><tr><th>D</th><th>日期</th><th>主題</th><th>地區</th></tr></thead><tbody>
+<table class='ov'><thead><tr><th>D</th><th>日期</th><th>主題</th><th>地區</th></tr></thead><tbody>
 <tr><td>D1</td><td>12/24（四）</td><td><a href='#/days/1' style='color:inherit'>08:30 的士 → 09:15 到機場 → 抵新千歳（機場晚餐＋買翌日早餐）</a></td><td>千歳</td></tr>
 <tr><td>D2</td><td>12/25（五）</td><td><a href='#/days/2' style='color:inherit'>取車 → 札幌市區</a></td><td>札幌市中心</td></tr>
 <tr><td>D3</td><td>12/26（六）</td><td><a href='#/days/3' style='color:inherit'>小樽 Onze 滑雪（6 小時私人教練）</a></td><td>小樽 → 札幌西（發寒）</td></tr>
@@ -1031,4 +1047,29 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;color:v
 <li>シマエナガ：円山公園官網「野鳥」頁（北海道特有、見られる季節=冬、出会い度=めずらしい）＋官方自然情報 2022-12-03（早上円山麓／午後パークセンター）、2025-01-07（該冬目擊偏少、只聞聲）；旭山記念公園官方專文（8 羽群、森の家西側沢／ミュンヘンの森～ポートランドの森／北側カラマツ林帶、ジュルルッ 叫聲、日出至中午）；西岡公園官網「西岡見聞録」2026-01-22；中島公園官方 2019-12-06 目擊文章；真駒内公園（日本野鳥の会探鳥地介紹）；觀察要點由 シマエナガ 生態資料（冬群約 10 羽、與カラ類混群）整理</li>
 <li>シマエナガ 手信：円山動物園オフィシャルショップ（ミュージアムショップ 円山：鉛筆 ¥350、ステッカー ¥250）、北海道どさんこプラザ 札幌店、新千歳空港 国内線2F（Craft Studio／北海道本舗／博品館 TOY PARK 限定扭蛋）、さっぽろテレビ塔 3F — 2026-12 查核</li>
 </ul><p style='margin-top:14px'>由 build.py 生成 — Markdown 推到 <a href='https://app.clickup.com/9018646094/docs/8crv7je-3538/8crv7je-4578'>ClickUp 追蹤頁</a>，HTML 發佈在此；改資料只改一處。</p></footer>
+<button id='theme-btn' class='theme-btn' type='button' aria-label='切換深色模式' aria-pressed='false' title='切換深淺色'>🌙</button>
+<script>
+(function(){
+  var b=document.getElementById('theme-btn'), root=document.documentElement;
+  function paint(t){
+    root.setAttribute('data-theme',t);
+    var dark=(t==='dark');
+    b.textContent=dark?'☀️':'🌙';
+    b.setAttribute('aria-pressed',dark?'true':'false');
+    b.setAttribute('aria-label',dark?'切換淺色模式':'切換深色模式');
+  }
+  paint(root.getAttribute('data-theme')||'light');
+  b.addEventListener('click',function(){
+    var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    paint(next);
+    try{localStorage.setItem('sapporo-theme',next);}catch(e){}
+  });
+  if(window.matchMedia){
+    var mq=window.matchMedia('(prefers-color-scheme: dark)');
+    var onSys=function(e){try{if(!localStorage.getItem('sapporo-theme')) paint(e.matches?'dark':'light');}catch(err){}};
+    if(mq.addEventListener) mq.addEventListener('change',onSys);
+    else if(mq.addListener) mq.addListener(onSys);
+  }
+})();
+</script>
 </div></body></html>
