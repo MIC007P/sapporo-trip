@@ -66,6 +66,10 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;color:v
 border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:19px;line-height:1;
 cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center}
 .theme-btn:hover{border-color:var(--accent);color:var(--accent)}
+.theme-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round}
+.theme-btn .moon{display:none;fill:currentColor;stroke:none}
+:root[data-theme=dark] .theme-btn .sun{display:none}
+:root[data-theme=dark] .theme-btn .moon{display:block}
 .theme-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(max-width:560px){
   h1{font-size:24px}.wrap{padding:18px 14px 60px}
@@ -1047,14 +1051,13 @@ cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.18);display:flex;align-items:ce
 <li>シマエナガ：円山公園官網「野鳥」頁（北海道特有、見られる季節=冬、出会い度=めずらしい）＋官方自然情報 2022-12-03（早上円山麓／午後パークセンター）、2025-01-07（該冬目擊偏少、只聞聲）；旭山記念公園官方專文（8 羽群、森の家西側沢／ミュンヘンの森～ポートランドの森／北側カラマツ林帶、ジュルルッ 叫聲、日出至中午）；西岡公園官網「西岡見聞録」2026-01-22；中島公園官方 2019-12-06 目擊文章；真駒内公園（日本野鳥の会探鳥地介紹）；觀察要點由 シマエナガ 生態資料（冬群約 10 羽、與カラ類混群）整理</li>
 <li>シマエナガ 手信：円山動物園オフィシャルショップ（ミュージアムショップ 円山：鉛筆 ¥350、ステッカー ¥250）、北海道どさんこプラザ 札幌店、新千歳空港 国内線2F（Craft Studio／北海道本舗／博品館 TOY PARK 限定扭蛋）、さっぽろテレビ塔 3F — 2026-12 查核</li>
 </ul><p style='margin-top:14px'>由 build.py 生成 — Markdown 推到 <a href='https://app.clickup.com/9018646094/docs/8crv7je-3538/8crv7je-4578'>ClickUp 追蹤頁</a>，HTML 發佈在此；改資料只改一處。</p></footer>
-<button id='theme-btn' class='theme-btn' type='button' aria-label='切換深色模式' aria-pressed='false' title='切換深淺色'>🌙</button>
+<button id='theme-btn' class='theme-btn' type='button' aria-label='切換深色模式' aria-pressed='false' title='切換深淺色'><svg viewBox='0 0 24 24' aria-hidden='true'><g class='sun'><circle cx='12' cy='12' r='4.2'/><path d='M12 2.6v2.6M12 18.8v2.6M2.6 12h2.6M18.8 12h2.6M5.4 5.4l1.8 1.8M16.8 16.8l1.8 1.8M18.6 5.4l-1.8 1.8M7.2 16.8l-1.8 1.8'/></g><path class='moon' d='M15.6 3.4a8.6 8.6 0 1 0 5 12.6 7 7 0 0 1-5-12.6z'/></svg></button>
 <script>
 (function(){
   var b=document.getElementById('theme-btn'), root=document.documentElement;
   function paint(t){
     root.setAttribute('data-theme',t);
     var dark=(t==='dark');
-    b.textContent=dark?'☀️':'🌙';
     b.setAttribute('aria-pressed',dark?'true':'false');
     b.setAttribute('aria-label',dark?'切換淺色模式':'切換深色模式');
   }
