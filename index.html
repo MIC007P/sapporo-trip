@@ -74,8 +74,7 @@ cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.18);display:flex;align-items:ce
 @media(max-width:560px){
   h1{font-size:24px}.wrap{padding:18px 14px 60px}
   table{font-size:13.5px}th,td{padding:6px 6px}
-  td:nth-child(3),td:nth-child(4){display:none}
-  th:nth-child(3),th:nth-child(4){display:none}
+  table{table-layout:fixed}td,th{overflow-wrap:anywhere;word-break:break-word}
   table.lng td:nth-child(3),table.lng th:nth-child(3){display:table-cell}
 }
 @media print{
